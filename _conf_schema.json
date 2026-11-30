@@ -1,38 +1,94 @@
 {
-  "group_ids": {
-    "description": "生效的群号列表",
-    "hint": "只在这些群里生效，如 [\"123456789\"]",
+  "enable": {
+    "description": "总开关",
+    "type": "bool",
+    "default": true,
+    "hint": "关掉之后这个插件完全不拦截任何消息。"
+  },
+  "block_scope": {
+    "description": "拦截范围（群聊）",
+    "type": "string",
+    "options": ["wake", "all"],
+    "labels": ["只拦会唤醒机器人的消息", "群里所有消息都拦"],
+    "default": "wake",
+    "hint": "选第一项时，普通聊天不会被拦，统计/记录类插件能照常收到消息；只有 @ 或唤醒词触发的消息才会被这里挡掉。"
+  },
+  "group_mode": {
+    "description": "群聊怎么筛（只看群，不看人）",
+    "type": "string",
+    "options": ["off", "whitelist", "blacklist"],
+    "labels": ["不看群（哪个群都能用）", "白名单（只有名单里的群能用）", "黑名单（名单里的群不能用）"],
+    "default": "whitelist",
+    "hint": "注意：白名单留空 = 不限制（和 AstrBot 自带白名单一样），启动时会打 WARNING 提醒。"
+  },
+  "group_whitelist": {
+    "description": "群白名单",
     "type": "list",
-    "default": ["123456789"]
+    "default": [],
+    "hint": "填群号，一行一个（也可以写 748791823, 1094103778）。在群里发 /sid 可以拿到会话 ID。"
   },
   "group_blacklist": {
-    "description": "群黑名单（群号列表）",
-    "hint": "这些群的所有消息一律拦截，不触发bot，优先级最高",
+    "description": "群黑名单",
     "type": "list",
-    "default": []
+    "default": [],
+    "hint": "填群号，这些群里的消息直接不响应。"
   },
-  "whitelist": {
-    "description": "白名单QQ号列表",
-    "hint": "高峰时段仅这些QQ号能触发bot",
-    "type": "list",
-    "default": []
-  },
-  "blacklist": {
-    "description": "黑名单QQ号列表",
-    "hint": "这些QQ号无论何时都禁止触发bot（优先级最高，即使在白名单内也拦截）",
-    "type": "list",
-    "default": []
-  },
-  "time_windows": {
-    "description": "生效时间段（可多个）",
-    "hint": "格式 HH:MM-HH:MM，如 [\"08:00-12:00\", \"14:00-18:00\"]",
-    "type": "list",
-    "default": ["08:00-12:00", "14:00-18:00"]
-  },
-  "weekday_only": {
-    "description": "仅工作日生效",
-    "hint": "true=仅周一至周五生效；false=每天都生效",
+  "group_check_user": {
+    "description": "群里要不要也查用户名单",
     "type": "bool",
-    "default": true
+    "default": false,
+    "hint": "关着（默认）= 群只看群名单，白名单里的群里谁 @ 机器人都能用；用户名单只用来管私聊。打开 = 群里也要求发消息的人在用户名单里。"
+  },
+  "user_mode": {
+    "description": "私聊用户怎么筛",
+    "type": "string",
+    "options": ["off", "whitelist", "blacklist"],
+    "labels": ["不看人（谁都能私聊）", "白名单（只有名单里的 QQ 能私聊）", "黑名单（名单里的 QQ 不能私聊）"],
+    "default": "whitelist",
+    "hint": "配合「私聊策略 = 沿用用户名单」使用。白名单留空 = 不限制。"
+  },
+  "user_whitelist": {
+    "description": "用户白名单（QQ 号，默认只管私聊）",
+    "type": "list",
+    "default": [],
+    "hint": "只有这些 QQ 能私聊机器人。群里默认不查这份名单（想查就把上面的「群里要不要也查用户名单」打开）。"
+  },
+  "user_blacklist": {
+    "description": "用户黑名单（QQ 号，群+私聊都拦）",
+    "type": "list",
+    "default": [],
+    "hint": "这些人（群聊和私聊）一律不响应，优先级高于白名单。"
+  },
+  "private_mode": {
+    "description": "私聊策略",
+    "type": "string",
+    "options": ["follow", "allow_all", "deny"],
+    "labels": ["沿用用户白名单（推荐）", "私聊不限制", "私聊一律不理"],
+    "default": "follow",
+    "hint": "选“沿用用户白名单”时，只有用户白名单里的 QQ 能私聊机器人；陌生人的临时会话会被拦掉（这个最防封号）。"
+  },
+  "admin_exempt": {
+    "description": "管理员免除名单限制",
+    "type": "bool",
+    "default": true,
+    "hint": "开着的话，AstrBot 里配置的管理员永远能触发机器人（方便自救）；不想让管理员走特殊通道就关掉。"
+  },
+  "log_blocked": {
+    "description": "拦截时记日志",
+    "type": "bool",
+    "default": true,
+    "hint": "在 AstrBot 日志里打一条 info，格式：群/私聊、QQ、原因。"
+  },
+  "dry_run": {
+    "description": "演习模式（只记不拦）",
+    "type": "bool",
+    "default": false,
+    "hint": "开着的时候只写“会拦截”的日志，不会真的挡消息。想先看看会拦到谁、又不想影响别的插件收消息时用它。"
+  },
+  "notice_blocked": {
+    "description": "拦截时回一句话",
+    "type": "bool",
+    "default": false,
+    "hint": "开着的话被拦的人会收到一句“（原因，这次不回应）”，方便排查；平时建议关，免得对陌生人说话。"
   }
 }
