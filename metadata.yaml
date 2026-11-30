@@ -1,33 +1,9 @@
-# 插件的唯一标识名 (不要改)
 name: astrbot_plugin_peak_whitelist0d00
-
-# 插件展示名
-display_name: Peak Whitelist (高峰白名单)
-
-# 一句话简介
-desc: 工作日指定时段在指定群只允许白名单成员触发 bot，省 token。
-
-# 详细帮助
-help: |
-  自动生效，无需指令。在插件配置中设置目标群、白名单 QQ 与高峰时段。
-  非白名单成员在高峰时段的消息会被拦截，不触发 bot。
-
-# 版本号
-version: 1.3.2
-
-# 作者
+display_name: 准入名单
+desc: 群用群名单（群里谁 @ 都能用），QQ 名单管私聊；只拦会唤醒机器人的消息，没有时间限制。
+help: 发送 /准入 看当前规则，/准入 试 <QQ> [群] 试算判定。
+version: 2.0.0
 author: Fangnai-byte
-
-# (可选) 插件 Logo 文件名（对应插件目录下的 logo.png）
-# 使用 GitHub 绝对链接，避免 Cloud 构建时资源不同步
+repo: https://github.com/Fangnai-byte/astrbot_plugin_peak_whitelist0d00
+astrbot_version: ">=4.0.0"
 logo: "https://raw.githubusercontent.com/Fangnai-byte/astrbot_plugin_peak_whitelist0d00/main/logo.png"
-
-# GitHub 仓库地址
-repo: "https://github.com/Fangnai-byte/astrbot_plugin_peak_whitelist0d00"
-
-# 支持平台
-support_platforms:
-  - aiocqhttp
-
-# 支持 AstrBot 版本
-astrbot_version: ">=3.8.0"
